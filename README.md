@@ -2,28 +2,34 @@
 
 ### Inclusive Education Through AI-Powered Voice Learning
 
-VoiceBuddy Learn is an AI-powered learning assistant designed to make education more accessible, interactive, and enjoyable. Students can ask questions by typing or speaking, receive simple explanations, listen to answers, and practise what they learn through quizzes.
+VoiceBuddy Learn is an AI-powered learning assistant designed to make education more accessible, interactive, and enjoyable. Students can ask questions by typing or speaking, receive simple explanations, listen to answers, and practise what they learn through interactive quizzes.
 
-## 🌟 Problem Statement
+---
+
+## 🌟 The Problem
 
 Every student learns differently. Some students find traditional text-based learning difficult, while others benefit from hearing explanations or learning at their own pace.
 
-VoiceBuddy Learn aims to make learning more inclusive by providing an interactive AI tutor with voice-based learning support.
+Traditional learning methods may not always support different learning preferences and accessibility needs.
+
+VoiceBuddy Learn aims to make learning more inclusive by combining AI-powered explanations, voice interaction, and interactive practice in one platform.
 
 ## 💡 Our Solution
 
-VoiceBuddy Learn provides a friendly AI tutor that helps students understand topics in simple language. It combines AI-generated explanations, voice interaction, and quizzes in one learning platform.
+VoiceBuddy Learn provides a friendly AI tutor that helps students understand topics using simple, student-friendly language.
+
+It combines AI-generated explanations, voice-based interaction, text-to-speech, quizzes, and learning progress tracking to create an engaging learning experience.
 
 ## ✨ Key Features
 
 - **AI Learning Assistant:** Ask questions and receive simple, student-friendly explanations.
 - **Voice Input:** Speak questions instead of typing.
 - **Text-to-Speech:** Listen to AI-generated explanations.
-- **Multiple Subjects:** Learn subjects such as Science and Mathematics.
+- **Multiple Subjects:** Explore subjects such as Science and Mathematics.
 - **Interactive Quizzes:** Test your understanding with short quizzes.
 - **Learning Dashboard:** Track quiz attempts, average scores, and best scores.
 - **Quiz History:** Review previous quiz results.
-- **Accessible Learning Experience:** Designed to support different learning preferences.
+- **Accessible Learning Experience:** Supports different learning preferences through text and voice interaction.
 
 ## 🛠️ Technology Stack
 
@@ -35,28 +41,56 @@ VoiceBuddy Learn provides a friendly AI tutor that helps students understand top
 | Node.js | Backend runtime |
 | Express.js | Backend API |
 | Ollama | Runs the local AI model |
-| Llama 3.2 (3B) | AI-generated explanations |
+| Llama 3.2 (3B) | Generates AI explanations |
 | Web Speech API | Voice input and spoken answers |
-| Local Storage | Saves quiz history |
+| Local Storage | Saves quiz history and learning activity |
+
+## 🏗️ Project Structure
+
+```text
+VoiceBuddy-Learn/
+│
+├── public/
+├── src/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── server/
+│   ├── server.js
+│   ├── package.json
+│   └── Dockerfile
+│
+├── Dockerfile
+├── docker-compose.yml
+├── package.json
+├── README.md
+└── .gitignore
+```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-Install the following:
+Install the following software:
 
-- Node.js and npm
+- Node.js (version 22 recommended)
+- npm
 - Ollama
-- Git (optional, for repository management)
+- Git (optional)
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/srinidhi327/VoiceBuddy-Learn.git
 cd VoiceBuddy-Learn
 ```
 
 ### 2. Install frontend dependencies
+
+From the main project folder, run:
 
 ```bash
 npm install
@@ -69,9 +103,17 @@ cd server
 npm install
 ```
 
+Return to the main project folder after installation:
+
+```bash
+cd ..
+```
+
 ### 4. Download the AI model
 
-Make sure Ollama is installed and running. Download the model:
+Make sure Ollama is installed and running.
+
+Download the Llama 3.2 model:
 
 ```bash
 ollama pull llama3.2:3b
@@ -79,7 +121,7 @@ ollama pull llama3.2:3b
 
 ### 5. Start the backend
 
-From the `server` folder, run:
+Open a terminal in the `server` folder and run:
 
 ```bash
 node server.js
@@ -97,30 +139,66 @@ Open a second terminal in the main project folder and run:
 npm run dev
 ```
 
-Open the local URL shown in your terminal, usually:
+On Windows PowerShell, if `npm` commands are blocked, use:
+
+```powershell
+npm.cmd run dev
+```
+
+Open the application in your browser:
 
 `http://localhost:5173`
+
+## 🐳 Running with Docker
+
+Make sure Docker Desktop is installed and running.
+
+From the main project folder, run:
+
+```bash
+docker compose up --build
+```
+
+The application services expose these ports:
+
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:5000`
+
+To stop the containers, run:
+
+```bash
+docker compose down
+```
+
+**Note:** The AI tutor also requires Ollama and the `llama3.2:3b` model. The backend container must be configured to reach Ollama running on the host machine for AI responses to work in Docker.
 
 ## 📚 How to Use
 
 1. Open VoiceBuddy Learn in your browser.
-2. Select your preferred learning language and subject.
+2. Select your preferred subject.
 3. Type a question or use the microphone.
-4. Receive an explanation from the AI tutor.
-5. Listen to the explanation using the audio button.
+4. Receive a simple explanation from the AI tutor.
+5. Listen to the explanation using the audio feature.
 6. Complete a quiz to test your understanding.
-7. Track your progress in the learning dashboard.
+7. Track your performance in the learning dashboard.
+8. Review previous attempts through quiz history.
 
-## 🎯 Hackathon Theme
+## 🎯 Inclusive Education
 
-**Inclusive Education**
+VoiceBuddy Learn focuses on making education more accessible through:
 
-VoiceBuddy Learn explores how AI and voice-based interaction can make learning more accessible, personalised, and engaging for students.
+- Voice-based question input.
+- Spoken explanations.
+- Simple and understandable learning content.
+- Interactive quizzes for practice.
+- Self-paced learning support.
+
+The goal is to support different learning preferences and encourage students to learn with confidence.
 
 ## 🔮 Future Enhancements
 
-- More regional language support.
-- More subjects and learning levels.
+- Support for more regional languages.
+- Additional subjects and learning levels.
 - Personalised learning recommendations.
 - Improved accessibility features.
 - Teacher and student progress reports.
@@ -128,10 +206,12 @@ VoiceBuddy Learn explores how AI and voice-based interaction can make learning m
 
 ## 👩‍💻 Project Status
 
-VoiceBuddy Learn is a working hackathon prototype. It currently uses a locally running Ollama model for AI responses.
+VoiceBuddy Learn is a functional AI-powered learning assistant prototype.
 
-## 📌 Acknowledgements
+It currently uses a locally running Ollama model for AI-generated responses and provides voice interaction, quizzes, and learning progress tracking.
 
-Built as a prototype for the Wispr x Scaler Hackathon – Round 2.
+## ❤️ Acknowledgements
+
+Built with React, Node.js, Express, Ollama, and modern web technologies.
 
 **Made with ❤️ to make learning more inclusive.**
