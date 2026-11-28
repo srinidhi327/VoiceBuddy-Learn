@@ -431,7 +431,21 @@ function App() {
                 </div>
               </div>
 
-              <p className="answer-text">{answer}</p>
+             
+<div className="answer-text">
+  {answer.split("\n").map((line, index) => (
+    <p key={index}>
+      {line.split(/(\*\*.*?\*\*)/g).map((part, partIndex) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={partIndex}>{part.slice(2, -2)}</strong>
+        ) : (
+          part
+        )
+      )}
+    </p>
+  ))}
+</div>
+
 
               <div className="answer-actions">
                 <button
@@ -646,10 +660,10 @@ function App() {
               <ul className="history-list">
                 {[...quizHistory].reverse().slice(0, 5).map((item) => (
                   <li key={item.id}>
-                    <span>
-                      <strong>{item.subject}</strong>
-                      <small>{item.date}</small>
-                    </span>
+                    <span className="history-details">
+  <strong>{item.subject}</strong>
+  <small>{item.date}</small>
+</span>
                     <span className="history-score">
                       {item.score}/{item.total} · {item.percentage}%
                     </span>
