@@ -139,7 +139,7 @@ Open a second terminal in the main project folder and run:
 npm run dev
 ```
 
-On Windows PowerShell, if `npm` commands are blocked, use:
+On Windows PowerShell, if npm commands are blocked, use:
 
 ```powershell
 npm.cmd run dev
@@ -159,10 +159,10 @@ From the main project folder, run:
 docker compose up --build
 ```
 
-The application services expose these ports:
+The application services use these ports:
 
-- Frontend: `http://localhost:5173`
-- Backend: `http://localhost:5000`
+- **Frontend:** `http://localhost:5174`
+- **Backend:** `http://localhost:5000`
 
 To stop the containers, run:
 
@@ -170,7 +170,7 @@ To stop the containers, run:
 docker compose down
 ```
 
-**Note:** The AI tutor also requires Ollama and the `llama3.2:3b` model. The backend container must be configured to reach Ollama running on the host machine for AI responses to work in Docker.
+**AI model requirement:** VoiceBuddy Learn uses Ollama and the `llama3.2:3b` model to generate AI responses. For Docker-based use, Ollama must be installed and running on the host computer, and the backend container must be configured to reach the host Ollama service. The frontend and backend containers starting successfully does not by itself confirm that AI responses are working.
 
 ## 📚 How to Use
 
