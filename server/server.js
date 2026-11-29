@@ -21,21 +21,24 @@ app.post("/api/ask", async (req, res) => {
       });
     }
 
-    const response = await fetch("http://host.docker.internal:11434/api/generate", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "llama3.2:3b",
-        prompt: `You are VoiceBuddy, a friendly and patient teacher.
+    const response = await fetch(
+      "http://127.0.0.1:11434/api/generate",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "llama3.2:3b",
+          prompt: `You are VoiceBuddy, a friendly and patient teacher.
 Teach the subject ${subject} in simple words.
 Explain clearly with examples suitable for school students.
 
 Student's question: ${question}`,
-        stream: false
-      })
-    });
+          stream: false
+        })
+      }
+    );
 
     if (!response.ok) {
       throw new Error("Ollama could not generate an answer.");
@@ -56,10 +59,9 @@ Student's question: ${question}`,
   }
 });
 
-const PORT = 5000;
-
-app.listen(PORT, () => {
-  console.log(`VoiceBuddy server running at http://localhost:${PORT}`);
+app.listen(5000, () => {
+  console.log("VoiceBuddy server running at http://localhost:5000");
 });
+
 
 
